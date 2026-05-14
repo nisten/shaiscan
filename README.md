@@ -2,11 +2,35 @@
 vulnerability scanner for the shai-hulud worm, single sh script, deep fast scanning with ripgrep on linux and mac
 
 
-make is executable, you dont need root ( you can for full system scan)
+make it executable, you dont need root ( you can for full system scan )
+it will scan whatever folder it is on, you can put it on your ~home folder or your project
 
 ```
 chmod +x shaiscan.sh
 ./shaiscan.sh
+```
+
+for the healp file just run ./shaiscan.sh -h
+
+```
+shaiscan.sh v2.3.0-2026-05-12 — Mini Shai-Hulud (CVE-2026-45321) detector
+
+USAGE
+  shaiscan.sh [OPTIONS]
+
+OPTIONS
+  -r DIR     Add DIR to scan roots (repeatable). Default: $PWD (current dir).
+  -A         All-system preset: $HOME + (under root: /home/* or /Users/* + /root)
+             + /usr/local /opt /etc, plus macOS LaunchAgents/LaunchDaemons.
+  -x DIR     Exclude DIR (repeatable). Hard excludes (/proc /sys /dev /run /var/run
+             /var/lock) cannot be re-added. The env var $SHAISCAN_EXCLUDE may
+             carry a colon-separated list of additional paths to auto-exclude
+             (handy for slow NFS/NBD/SMB mounts).
+  -o FILE    Write markdown report to FILE. Default: ./shaiscan-YYYY-MM-DD.md
+  -q         Quiet progress output (report still written).
+  -j         Also emit JSON summary at <report>.json
+  -V         Print version and exit.
+  -h         Print this help and exit.
 ```
 
 Read-only, passive detector for **Mini Shai-Hulud** — the npm/PyPI supply-chain
